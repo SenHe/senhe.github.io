@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/fonts/serif500.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/inter400.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=ink1">
-  <script defer src="portfolio.js?v=copy2"></script>
+  <link rel="stylesheet" href="styles.css?v=folio2">
+  <script defer src="portfolio.js?v=folio2"></script>
 </head>
 <body id="top">
   <a href="#about" class="skip">Skip to main content</a>
@@ -31,12 +31,12 @@
       <a class="mark" href="#top" aria-label="Home"><img src="assets/mark.svg" alt="" width="60" height="44"></a>
       <nav id="nav" aria-label="Main">
         <a href="#about" aria-current="location">About</a>
-        <a href="#experience">Experience</a>
         <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
         <a href="#publications">Publications</a>
         <a href="#news">News</a>
       </nav>
-      <a class="cv" href="Sen-He-CV.pdf" download aria-label="Download CV as PDF"><svg><use href="#doc"/></svg>CV</a>
+      <a class="cv" href="Sen-He-CV.pdf?v=clean2" download aria-label="Download CV as PDF"><svg><use href="#doc"/></svg>CV</a>
       <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><span></span><span></span></button>
     </div>
   </header>
@@ -58,22 +58,6 @@
             <a href="https://www.linkedin.com/in/sen-he-2a44961a1/"><svg><use href="#linkedin"/></svg>LinkedIn</a>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="block wrap career" id="experience" aria-labelledby="experience-title">
-      <div class="section-head"><h2 id="experience-title">Experience</h2><a class="minor-link" href="Sen-He-CV.pdf" download><svg><use href="#doc"/></svg>Download CV</a></div>
-      <div class="roles">
-        <article>
-          <span>2022 – present</span>
-          <div><h3>Meta</h3><p>Staff Research Scientist · London, UK</p></div>
-          <ul>
-            <li>Lead the development of diffusion models for image and video generation, spanning data curation, architecture design, pre-training strategies, post-training, and inference optimization.</li>
-            <li>Use reinforcement learning to post-train LLMs and VLMs as planners and prompt writers for image and video generation.</li>
-          </ul>
-        </article>
-        <article><span>2020 – 2022</span><div><h3>University of Surrey</h3><p>Research Fellow · CVSSP</p></div><p>Conducted research on controllable image synthesis and supervised PhD students working on meta-learning and few-shot learning.</p></article>
-        <article><span>2019</span><div><h3>Toshiba Research</h3><p>Research Intern · Cambridge, UK</p></div><p>Investigated how to recognize objects at different orientations in panoramic images.</p></article>
-        <article><span>2016 – 2020</span><div><h3>University of Exeter</h3><p>PhD · <cite>Attention in Computer Vision</cite></p></div><p>Investigated attention mechanisms in human vision and deep neural networks.</p></article>
       </div>
     </section>
     <section class="wrap block featured" id="research" aria-labelledby="featured-title">
@@ -105,6 +89,22 @@
           <div class="feature-title"><h3><a href="https://zhaochongan.github.io/projects/OneStory/" data-open="onestory">OneStory</a></h3><span>CVPR 2026</span></div>
           <p>OneStory uses frames from earlier shots to keep characters and settings consistent throughout a video.</p>
         </article>
+      </div>
+    </section>
+    <section class="block wrap career" id="experience" aria-labelledby="experience-title">
+      <div class="section-head"><h2 id="experience-title">Experience</h2><a class="minor-link" href="Sen-He-CV.pdf?v=clean2" download><svg><use href="#doc"/></svg>Download CV</a></div>
+      <div class="roles">
+        <article>
+          <span>2022 – present</span>
+          <div><h3>Meta</h3><p>Staff Research Scientist <em class="location">London, UK</em></p></div>
+          <ul>
+            <li>Lead the development of diffusion models for image and video generation, spanning data curation, architecture design, pre-training strategies, post-training, and inference optimization.</li>
+            <li>Use reinforcement learning to post-train LLMs and VLMs as planners and prompt writers for image and video generation.</li>
+          </ul>
+        </article>
+        <article><span>2020 – 2022</span><div><h3>University of Surrey</h3><p>Research Fellow · CVSSP</p></div><p>Conducted research on controllable image synthesis and supervised PhD students working on meta-learning and few-shot learning.</p></article>
+        <article><span>2019</span><div><h3>Toshiba Research</h3><p>Research Intern · Cambridge, UK</p></div><p>Investigated how to recognize objects at different orientations in panoramic images.</p></article>
+        <article><span>2016 – 2020</span><div><h3>University of Exeter</h3><p>PhD · <cite>Attention in Computer Vision</cite></p></div><p>Investigated attention mechanisms in human vision and deep neural networks.</p></article>
       </div>
     </section>
     <section id="publications" class="wrap block" aria-labelledby="pub-title">
@@ -140,11 +140,11 @@
               <div>
                 <h4><a href="https://arxiv.org/abs/2512.02014">TUNA: Taming Unified Visual Representations for Native Unified Multimodal Models</a></h4>
                 <p class="authors">Zhiheng Liu, Weiming Ren, Haozhe Liu, Zijian Zhou, Shoufa Chen, Haonan Qiu, Xiaoke Huang, Zhaochong An, Fanny Yang, Aditya Patel, Viktar Atliha, Tony Ng, Xiao Han, Chuyan Zhu, Chenyang Zhang, Ding Liu, Juan-Manuel Perez-Rua, <strong>Sen He</strong>, Jürgen Schmidhuber, Wenhu Chen, Ping Luo, Wei Liu, Tao Xiang, Jonas Schult, Yuren Cong</p>
-                <div class="sources"><span class="venue">CVPR 2026 Highlight</span><a href="https://arxiv.org/abs/2512.02014">Paper</a><a href="https://tuna-ai.org">Project</a></div>
+                <div class="sources"><span class="venue">CVPR 2026 <span class="distinction">Highlight</span></span><a href="https://arxiv.org/abs/2512.02014">Paper</a><a href="https://tuna-ai.org">Project</a></div>
               </div>
             </article>
             <article class="paper" id="pub-onestory" data-topics="video">
-              <a class="thumb" href="https://zhaochongan.github.io/projects/OneStory/" data-open="onestory" aria-label="Preview OneStory: Coherent Multi-Shot Video Generation with Adaptive Memory"><img loading="lazy" src="assets/projects/onestory.webp" alt=""><span class="action"><svg><use href="#play"/></svg></span></a>
+              <a class="thumb" href="https://zhaochongan.github.io/projects/OneStory/" data-open="onestory" aria-label="Preview OneStory: Coherent Multi-Shot Video Generation with Adaptive Memory"><img loading="lazy" src="research-media/onestory.webp" alt=""><span class="action"><svg><use href="#play"/></svg></span></a>
               <div>
                 <h4><a href="https://arxiv.org/abs/2512.07802">OneStory: Coherent Multi-Shot Video Generation with Adaptive Memory</a></h4>
                 <p class="authors">Zhaochong An, Menglin Jia, Haonan Qiu, Zijian Zhou, Xiaoke Huang, Zhiheng Liu, Weiming Ren, Kumara Kahatapitiya, Ding Liu, <strong>Sen He</strong>, Chenyang Zhang, Tao Xiang, Fanny Yang, Serge Belongie, Tian Xie</p>
@@ -152,7 +152,7 @@
               </div>
             </article>
             <article class="paper" id="pub-vecglypher" data-topics="image multimodal">
-              <a class="thumb" href="https://xk-huang.github.io/VecGlypher/" data-open="vecglypher" aria-label="Preview VecGlypher: Unified Vector Glyph Generation with Language Models"><img loading="lazy" src="assets/projects/vecglypher.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
+              <a class="thumb" href="https://xk-huang.github.io/VecGlypher/" data-open="vecglypher" aria-label="Preview VecGlypher: Unified Vector Glyph Generation with Language Models"><img loading="lazy" src="research-media/vecglypher.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
               <div>
                 <h4><a href="https://arxiv.org/abs/2602.21461">VecGlypher: Unified Vector Glyph Generation with Language Models</a></h4>
                 <p class="authors">Xiaoke Huang, Bhavul Gauri, Kam Woh Ng, Tony Ng, Mengmeng Xu, Zhiheng Liu, Weiming Ren, Zhaochong An, Zijian Zhou, Haonan Qiu, Yuyin Zhou, <strong>Sen He</strong>, Ziheng Wang, Tao Xiang, Xiao Han</p>
@@ -160,7 +160,7 @@
               </div>
             </article>
             <article class="paper" id="pub-mos" data-topics="multimodal image">
-              <a class="thumb" href="https://haozheliu-st.github.io/mos-homepage/" data-open="mos" aria-label="Preview Mixture of States: Routing Token-Level Dynamics for Multimodal Generation"><img loading="lazy" src="assets/projects/mos.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
+              <a class="thumb" href="https://haozheliu-st.github.io/mos-homepage/" data-open="mos" aria-label="Preview Mixture of States: Routing Token-Level Dynamics for Multimodal Generation"><img loading="lazy" src="research-media/mos.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
               <div>
                 <h4><a href="https://arxiv.org/abs/2511.12207">Mixture of States: Routing Token-Level Dynamics for Multimodal Generation</a></h4>
                 <p class="authors">Haozhe Liu, Ding Liu, Mingchen Zhuge, Zijian Zhou, Tian Xie, <strong>Sen He</strong>, Yukang Yang, Shuming Liu, Yuren Cong, Jiadong Guo, Hongyu Xu, Ke Xu, Kam-Woh Ng, Juan C. Pérez, Juan-Manuel Pérez-Rúa, Tao Xiang, Wei Liu, Shikun Liu, Jürgen Schmidhuber</p>
@@ -172,7 +172,7 @@
         <div class="year"><h3>2025</h3>
           <div>
             <article class="paper" id="pub-adacache" data-topics="video">
-              <a class="thumb" href="https://adacache-dit.github.io" data-open="adacache" aria-label="Preview Adaptive Caching for Faster Video Generation with Diffusion Transformers"><img loading="lazy" src="assets/projects/adacache.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
+              <a class="thumb" href="https://adacache-dit.github.io" data-open="adacache" aria-label="Preview Adaptive Caching for Faster Video Generation with Diffusion Transformers"><img loading="lazy" src="research-media/adacache.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
               <div>
                 <h4><a href="https://adacache-dit.github.io/clarity/adacache_meta.pdf">Adaptive Caching for Faster Video Generation with Diffusion Transformers</a></h4>
                 <p class="authors">Kumara Kahatapitiya, Haozhe Liu, <strong>Sen He</strong>, Ding Liu, Menglin Jia, Michael S. Ryoo, Tian Xie</p>
@@ -180,7 +180,7 @@
               </div>
             </article>
             <article class="paper" id="pub-mardini" data-topics="video">
-              <a class="thumb" href="https://mardini-vidgen.github.io" data-open="mardini" aria-label="Preview MarDini: Masked Autoregressive Diffusion for Video Generation at Scale"><img loading="lazy" src="assets/projects/mardini.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
+              <a class="thumb" href="https://mardini-vidgen.github.io" data-open="mardini" aria-label="Preview MarDini: Masked Autoregressive Diffusion for Video Generation at Scale"><img loading="lazy" src="research-media/mardini.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
               <div>
                 <h4><a href="https://arxiv.org/abs/2410.20280">MarDini: Masked Autoregressive Diffusion for Video Generation at Scale</a></h4>
                 <p class="authors">Haozhe Liu, Shikun Liu, Zijian Zhou, Mengmeng Xu, Yanping Xie, Xiao Han, Juan C. Pérez, Ding Liu, Kumara Kahatapitiya, Menglin Jia, Jui-Chieh Wu, <strong>Sen He</strong>, Tao Xiang, Jürgen Schmidhuber, Juan-Manuel Pérez-Rúa</p>
@@ -188,7 +188,7 @@
               </div>
             </article>
             <article class="paper" id="pub-leffa" data-topics="image">
-              <a class="thumb" href="https://arxiv.org/abs/2412.08486" data-open="leffa" aria-label="Preview Leffa: Learning Flow Fields in Attention for Controllable Person Image Generation"><img loading="lazy" src="assets/projects/leffa.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
+              <a class="thumb" href="https://arxiv.org/abs/2412.08486" data-open="leffa" aria-label="Preview Leffa: Learning Flow Fields in Attention for Controllable Person Image Generation"><img loading="lazy" src="research-media/leffa.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
               <div>
                 <h4><a href="https://arxiv.org/abs/2412.08486">Leffa: Learning Flow Fields in Attention for Controllable Person Image Generation</a></h4>
                 <p class="authors">Zijian Zhou, Shikun Liu, Xiao Han, Haozhe Liu, Kam Woh Ng, Tian Xie, Yuren Cong, Hang Li, Mengmeng Xu, Juan-Manuel Pérez-Rúa, Aditya Patel, Tao Xiang, Miaojing Shi, <strong>Sen He</strong></p>
@@ -220,7 +220,7 @@
         <div class="year"><h3>2023</h3>
           <div>
             <article class="paper" id="pub-hexnet" data-topics="image">
-              <a class="thumb" href="https://eprints.whiterose.ac.uk/id/eprint/202481/1/hexnet_pami.pdf" data-open="hexnet" aria-label="Preview HexNet: An Orientation-Aware Deep Learning Framework for Omni-Directional Input"><img loading="lazy" src="assets/projects/hexnet.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
+              <a class="thumb" href="https://eprints.whiterose.ac.uk/id/eprint/202481/1/hexnet_pami.pdf" data-open="hexnet" aria-label="Preview HexNet: An Orientation-Aware Deep Learning Framework for Omni-Directional Input"><img loading="lazy" src="research-media/hexnet.webp" alt=""><span class="action"><svg><use href="#expand"/></svg></span></a>
               <div>
                 <h4><a href="https://eprints.whiterose.ac.uk/id/eprint/202481/1/hexnet_pami.pdf">HexNet: An Orientation-Aware Deep Learning Framework for Omni-Directional Input</a></h4>
                 <p class="authors">Chao Zhang, Stephan Liwicki, <strong>Sen He</strong>, William Smith, Roberto Cipolla</p>
@@ -232,7 +232,7 @@
         <div class="year"><h3>2022</h3>
           <div>
             <article class="paper" id="pub-vton" data-topics="image">
-              <a class="thumb" href="https://arxiv.org/abs/2204.01046" data-open="vton" aria-label="Preview Style-Based Global Appearance Flow for Virtual Try-On"><img loading="lazy" src="assets/projects/vton.webp" alt=""><span class="action"><svg><use href="#play"/></svg></span></a>
+              <a class="thumb" href="https://arxiv.org/abs/2204.01046" data-open="vton" aria-label="Preview Style-Based Global Appearance Flow for Virtual Try-On"><img loading="lazy" src="research-media/vton.webp" alt=""><span class="action"><svg><use href="#play"/></svg></span></a>
               <div>
                 <h4><a href="https://arxiv.org/abs/2204.01046">Style-Based Global Appearance Flow for Virtual Try-On</a></h4>
                 <p class="authors"><strong>Sen He</strong>, Yi-Zhe Song, Tao Xiang</p>

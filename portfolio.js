@@ -37,15 +37,73 @@ const filters = document.querySelector('#filters');
 const topics = [...filters.querySelectorAll('button')];
 const search = filters.querySelector('input');
 const papers = [...document.querySelectorAll('.paper')];
+// Keep the original author order, including in previews and search results.
+const publicationData = new Map();
+for (const paper of papers) {
+  const key = paper.id.slice(4);
+  const full = paper.querySelector('.authors');
+  const names = full.textContent.split(', ');
+  const entry = { full, search: (paper.textContent + ' ' + key).toLowerCase() };
+  publicationData.set(paper, entry);
+  if (names.length <= 7) continue;
+
+  const short = document.createElement('p');
+  short.className = 'authors summary-authors';
+  let last = -1;
+  names.forEach((name, i) => {
+    if (i >= 3 && i !== names.length - 1 && name !== 'Sen He') return;
+    if (last >= 0) short.append(i > last + 1 ? ' … ' : ', ');
+    if (name === 'Sen He') {
+      const emphasis = document.createElement('strong');
+      emphasis.textContent = name;
+      short.append(emphasis);
+    } else {
+      short.append(name);
+    }
+    last = i;
+  });
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'toggle-authors';
+  full.id = 'authors-' + key;
+  toggle.setAttribute('aria-controls', full.id);
+  full.before(short);
+  full.after('  ', toggle);
+  entry.show = expanded => {
+    full.hidden = !expanded;
+    short.hidden = expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? 'Show fewer' : 'All ' + names.length + ' authors';
+    toggle.setAttribute('aria-label', toggle.textContent + ' · ' + paper.querySelector('h4').textContent);
+  };
+  entry.show(false);
+  entry.preview = short.textContent.toLowerCase();
+  toggle.addEventListener('click', () => entry.show(full.hidden));
+}
 const empty = document.querySelector('#empty');
 let topic = 'all';
 function filterPapers() {
   const words = search.value.toLowerCase().trim().split(/\s+/);
   let count = 0;
   for (const paper of papers) {
-    const content = (paper.textContent + ' ' + paper.id.slice(4)).toLowerCase();
+    const entry = publicationData.get(paper);
+    const content = entry.search;
     paper.hidden = !(topic === 'all' || paper.dataset.topics.includes(topic)) || !words.every(word => content.includes(word));
-    if (!paper.hidden) count++;
+    if (paper.hidden) {
+      if (entry.openedBySearch) {
+        entry.show(false);
+        entry.openedBySearch = false;
+      }
+      continue;
+    }
+    count++;
+    if (entry.show) {
+      const authors = entry.full.textContent.toLowerCase();
+      const match = words.some(word => word && authors.includes(word) && !entry.preview.includes(word));
+      if (match || entry.openedBySearch) entry.show(match);
+      entry.openedBySearch = match;
+    }
   }
   document.querySelectorAll('.year').forEach(year => { year.hidden = !year.querySelector('.paper:not([hidden])'); });
   topics.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.topic === topic)));
@@ -72,15 +130,16 @@ const demo = detail.querySelector('.demo');
 const descriptions = {
   tuna2: 'Tuna-2 represents images as patches of pixels. It uses this representation to interpret images and to generate new ones like the two shown here.',
   saber: 'Saber learns from videos paired with text. During training, it uses partially masked frames as references to learn which details to preserve in a new scene.',
-  onestory: 'OneStory generates videos one shot at a time. In this example, it draws on earlier frames to keep the cat’s appearance consistent across all four shots.'
+  onestory: 'These four shots play side by side so you can compare how OneStory preserves the cat’s appearance as the scene changes.',
+  vton: 'The left panel shows the original photo. The middle panel shows the garment, and the right panel shows the virtual try-on result.'
 };
 function openDetail(key) {
   const paper = document.getElementById('pub-' + key);
   const title = paper.querySelector('h4').textContent;
-  detail.querySelector('.venue').textContent = paper.querySelector('.venue').textContent;
+  detail.querySelector('.venue').replaceChildren(...Array.from(paper.querySelector('.venue').childNodes, node => node.cloneNode(true)));
   detail.querySelector('h2').textContent = title;
   detail.querySelector('.summary').textContent = descriptions[key] || '';
-  detail.querySelector('.authors').replaceChildren(...Array.from(paper.querySelector('.authors').childNodes, node => node.cloneNode(true)));
+  detail.querySelector('.authors').replaceChildren(...Array.from(publicationData.get(paper).full.childNodes, node => node.cloneNode(true)));
   detail.querySelector('.sources').replaceChildren(...Array.from(paper.querySelectorAll('.sources a'), node => node.cloneNode(true)));
   demo.replaceChildren();
   const base = 'assets/projects/';
@@ -105,15 +164,17 @@ function openDetail(key) {
     demo.append(gallery);
   } else if (paper.querySelector('use').getAttribute('href') === '#play') {
     const video = document.createElement('video');
-    video.src = base + key + '.mp4';
+    const mediaDir = ['onestory','vton'].includes(key) ? 'research-media/' : base;
+    video.src = mediaDir + key + '.mp4';
     video.controls = true;
     video.playsInline = true;
     video.loop = true;
     video.muted = true;
     video.setAttribute('aria-label', title + ' — silent research demo');
-    video.poster = base + (key === 'onestory' ? 'cat' : key) + '.webp';
+    video.poster = mediaDir + key + '.webp';
+    video.className = 'clip-' + key;
     demo.append(video);
-    video.play().catch(() => {});
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
   } else {
     const img = new Image();
     img.src = base + key + '.webp';
