@@ -70,9 +70,9 @@ filters.hidden = false;
 const detail = document.querySelector('#detail');
 const demo = detail.querySelector('.demo');
 const descriptions = {
-  tuna2: 'Tuna-2 uses pixel patches as input for both visual understanding and image generation. These two portraits are samples from the project.',
-  saber: 'Saber learns from video and text pairs. During training, it uses partially masked frames as references so it can learn which details to preserve in a new scene.',
-  onestory: 'OneStory generates a video one shot at a time. The model draws on earlier frames to keep the cat’s appearance consistent across these four shots.'
+  tuna2: 'Tuna-2 represents images as patches of pixels. It uses this representation to interpret images and to generate new ones like the two shown here.',
+  saber: 'Saber learns from videos paired with text. During training, it uses partially masked frames as references to learn which details to preserve in a new scene.',
+  onestory: 'OneStory generates videos one shot at a time. In this example, it draws on earlier frames to keep the cat’s appearance consistent across all four shots.'
 };
 function openDetail(key) {
   const paper = document.getElementById('pub-' + key);
